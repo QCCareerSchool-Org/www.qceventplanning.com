@@ -24,9 +24,8 @@ export const maxDuration = 60; // Timeout set to 60 seconds
 
 export const metadata: Metadata = {
   title: 'Thank You for Enrolling with QC Event School!',
-  alternates: {
-    canonical: '/welcome-to-the-school',
-  },
+  alternates: { canonical: '/welcome-to-the-school' },
+  robots: { index: false },
 };
 
 const WelcomeToTheSchoolPage: FC<PageProps<'/welcome-to-the-school'>> = async props => {
