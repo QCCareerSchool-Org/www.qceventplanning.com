@@ -14,6 +14,7 @@ import LineChartIcon from './line-chart.svg';
 import RocketIcon from './rocket.svg';
 import { AccordionFAQ } from '@/components/accordionFAQ';
 import { BackgroundImage } from '@/components/backgroundImage';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { ILEASection } from '@/components/ileaSection';
@@ -54,6 +55,7 @@ const AllAccessProgramPage: FC<PageProps<'/online-event-courses/all-access-progr
   return (
     <>
       <CourseJsonLd courseCode="aa" />
+      <GAViewItem courseCodes={courseCodes} />
       <section className="bg-navy text-white text-center">
         <BackgroundImage src={HeroDesktop} mobile={{ src: HeroMobile, breakpoint: 'md' }} priority />
         <div className="container">

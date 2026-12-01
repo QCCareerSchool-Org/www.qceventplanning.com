@@ -14,6 +14,7 @@ import { AislePlannerSection } from '@/components/aislePlannerSection';
 import { BackgroundImage } from '@/components/backgroundImage';
 import IFDPImage from '@/components/certifications/ifdp.svg';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -48,6 +49,7 @@ const FloralDesignPage: FC<PageProps<'/online-event-courses/floral-design'>> = a
   return (
     <div className={styles.page}>
       <CourseJsonLd courseCode={courseCode} showPrice />
+      <GAViewItem courseCodes={courseCodes} />
       <section className="half-padding-top">
         <div className="container">
           <div className="row justify-content-center g-s">

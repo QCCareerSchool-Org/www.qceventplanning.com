@@ -18,6 +18,7 @@ import { AislePlannerSection } from '@/components/aislePlannerSection';
 import { BackgroundImage } from '@/components/backgroundImage';
 import IFDPImage from '@/components/certifications/ifdp.svg';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -50,6 +51,7 @@ const FloralDesignPage: FC<PageProps<'/floral-design-overview'>> = async props =
   return (
     <div className={styles.page}>
       <CourseJsonLd courseCode={courseCode} showPrice />
+      <GAViewItem courseCodes={courseCodes} />
       <Header buttonContent={<>Enroll <span className="d-none d-sm-inline"> Now</span></>} buttonHref={enrollUrl} buttonClass={`btn btn-primary btn-md`} buttonAlwaysVisible={true} />
       <section className="half-padding-top bg-light">
         <div className="container">
