@@ -11,6 +11,7 @@ import WhyQCImage from './why-qc.jpg';
 import { AccordionFAQ } from '@/components/accordionFAQ';
 import { BackgroundImage } from '@/components/backgroundImage';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
 const AccelerateYourBusinessPage: FC<PageProps<'/online-event-courses/accelerate-your-business'>> = () => (
   <div className={styles.page}>
     <CourseJsonLd courseCode={courseCode} showPrice />
+    <GAViewItem courseCodes={courseCodes} />
     <section className="half-padding-top">
       <div className="container">
         <div className="row justify-content-center g-s">

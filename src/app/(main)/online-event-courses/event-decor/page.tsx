@@ -15,6 +15,7 @@ import { BackgroundImage } from '@/components/backgroundImage';
 import { Candice } from '@/components/candice';
 import IEDPImage from '@/components/certifications/iedp.svg';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
 const EventDecorPage: FC<PageProps<'/online-event-courses/event-decor'>> = () => (
   <div className={styles.page}>
     <CourseJsonLd courseCode={courseCode} showPrice />
+    <GAViewItem courseCodes={courseCodes} />
     <section className="half-padding-top">
       <div className="container">
         <div className="row justify-content-center g-s">

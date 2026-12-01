@@ -9,6 +9,7 @@ import { ILEASection } from '@/components/ileaSection';
 import type { CourseCode } from '@/domain/courseCode';
 import { courseCodes, getCourseCertification, getCourseDescription, getCourseName, getCourseUrl } from '@/domain/courseCode';
 import { getServerData } from '@/lib/getServerData';
+import type { GAItemList } from '@/lib/gtag';
 
 export const metadata: Metadata = {
   title: 'Online Event Courses',
@@ -17,13 +18,15 @@ export const metadata: Metadata = {
   },
 };
 
+const itemList: GAItemList = { item_list_id: 'online_courses', item_list_name: 'Online Courses' }; // eslint-disable-line camelcase
+
 const CoursesPage: FC<PageProps<'/online-event-courses'>> = async ({ searchParams }) => {
   const { countryCode, provinceCode } = await getServerData(searchParams);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(providerJsonLD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListjsonLD) }} />
-      <OnlineCourseSection countryCode={countryCode} provinceCode={provinceCode} />
+      <OnlineCourseSection countryCode={countryCode} provinceCode={provinceCode} itemList={itemList} />
       <ILEASection />
       <GoogleReviewSection className="bg-light" />
       <GetStartedSection title="Get Started Today" text="Enroll Online and Start on Your Path to Becoming a Certified Event Planner" />

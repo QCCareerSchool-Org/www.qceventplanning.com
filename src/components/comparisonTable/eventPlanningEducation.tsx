@@ -1,5 +1,4 @@
 import type { FC, PropsWithChildren } from 'react';
-import type { Product, WithContext } from 'schema-dts';
 
 import type { ComparisonTableColumn, ComparisonTableRow } from '.';
 import { ComparisonTable } from '.';

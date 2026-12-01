@@ -1,6 +1,7 @@
 import type { StaticImageData } from 'next/image';
 import type { FC } from 'react';
 
+import { DownloadLink } from './downloadLink';
 import { TelephoneFormPopup } from '../telephoneFormPopup';
 import { BackgroundImage } from '@/components/backgroundImage';
 import { FormCard } from '@/components/formCard';
@@ -41,7 +42,7 @@ export const DownloadSection: FC<Props> = ({ countryCode, course, heroSrc, mobil
                 <h1 className="h4 mb-4 text-navy">Catalog Unlocked!</h1>
                 <FormWrapper>
                   <p className="lead mb-4">Your catalog is ready! Download your copy and start exploring course details, career paths, and exclusive student benefits.</p>
-                  <a href={downloadUrl}><button className="btn btn-primary"><DownloadIcon height="16" style={{ position: 'relative', top: -2, marginRight: '0.5rem' }} /> Download Catalog Now</button></a>
+                  <DownloadLink href={downloadUrl}><button className="btn btn-primary"><DownloadIcon height="16" style={{ position: 'relative', top: -2, marginRight: '0.5rem' }} /> Download Catalog Now</button></DownloadLink>
                 </FormWrapper>
               </div>
             </FormCard>
