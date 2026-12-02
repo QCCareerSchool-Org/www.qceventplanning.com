@@ -1,5 +1,16 @@
 import type { CourseCode } from './courseCode';
 
+export interface GoogleAdsCourseData {
+  /** Maximum 25 characters */
+  programName: string;
+  /** Maximum 25 characters */
+  programDescription: string;
+  imageUrl?: string;
+  /** Maximum 25 characters */
+  areaOfStudy?: string;
+  contextualKeywords?: string[];
+}
+
 interface CourseData {
   name: string;
   url: string | undefined;
@@ -7,6 +18,7 @@ interface CourseData {
   certification: string | undefined;
   subjects: string[] | undefined;
   workload: string | undefined;
+  googleAds?: GoogleAdsCourseData;
 }
 
 const baseUrl = 'https://www.qceventplanning.com';
@@ -27,6 +39,20 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Business Training',
     ],
     workload: 'About 35 hours of reading, video, and assignments. Students have 12 months to complete the course, and most finish in 3-6 months working part time.',
+    googleAds: {
+      programName: 'Event & Wedding Planning',
+      programDescription: 'Plan Weddings and Events',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'event planning',
+        'wedding planning',
+        'event planning course',
+        'wedding planner certification',
+        'event planner certification',
+        'online event planning school',
+        'start an event planning business',
+      ],
+    },
   },
   ce: {
     name: 'Event Planning Course',
@@ -41,6 +67,19 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Business Training',
     ],
     workload: 'About 10 hours of reading, assignments, and video tutorials. Students have 12 months to complete the course, and most finish in 3-6 months working part time.',
+    googleAds: {
+      programName: 'Event Planning',
+      programDescription: 'Plan Memorable Events',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'event planning',
+        'event planning course',
+        'event planner certification',
+        'party planning',
+        'event planning career',
+        'online event planning school',
+      ],
+    },
   },
   wp: {
     name: 'Wedding Planning Course',
@@ -53,6 +92,18 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Running Your Event Planning Business',
     ],
     workload: 'About 10 hours of reading, assignments, and video tutorials. Students have 12 months to complete the course, and most finish in 3-6 months working part time.',
+    googleAds: {
+      programName: 'Wedding Planning',
+      programDescription: 'Plan Dream Weddings',
+      areaOfStudy: 'Wedding Planning',
+      contextualKeywords: [
+        'wedding planning',
+        'wedding planning course',
+        'wedding planner certification',
+        'wedding planner career',
+        'become a wedding planner',
+      ],
+    },
   },
   cp: {
     name: 'Corporate Event Planning Course',
@@ -68,6 +119,18 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Business Training',
     ],
     workload: 'About 35 hours of readings, assignments and video tutorials, with up to 12 months to complete the course. Most students finish in 3-6 months working part time.',
+    googleAds: {
+      programName: 'Corporate Event Planning',
+      programDescription: 'Plan Corporate Events',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'corporate event planning',
+        'corporate event planner',
+        'conference planning',
+        'meeting planning',
+        'corporate event planning course',
+      ],
+    },
   },
   ed: {
     name: 'Event Decor Course',
@@ -80,6 +143,18 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Build Your Career in Event Decor',
     ],
     workload: 'About 10 hours of reading and assignments, with 12 months to complete the course. Most students finish in 3 -6 months.',
+    googleAds: {
+      programName: 'Event Decor',
+      programDescription: 'Design Stunning Events',
+      areaOfStudy: 'Event Design',
+      contextualKeywords: [
+        'event decor',
+        'event design',
+        'event decorating course',
+        'event styling',
+        'wedding decor',
+      ],
+    },
   },
   lw: {
     name: 'Luxury Wedding and Event Planning Course',
@@ -93,10 +168,21 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'High-End Vendors and Trends',
     ],
     workload: '10 hours of reading and assignments, usually completed over 3 to 6 months with up to 12 months to complete',
+    googleAds: {
+      programName: 'Luxury Wedding Planning',
+      programDescription: 'Plan Luxury Events',
+      areaOfStudy: 'Wedding Planning',
+      contextualKeywords: [
+        'luxury wedding planning',
+        'luxury event planning',
+        'high-end wedding planner',
+        'luxury wedding planner certification',
+      ],
+    },
   },
   dw: {
     name: 'Destination Wedding Planning Course',
-    url: `${baseUrl}/online-event-courses/destination-wedding-planning.`,
+    url: `${baseUrl}/online-event-courses/destination-wedding-planning`,
     description: 'Become a certified destination wedding planner with QC\'s online specialty course for trained planners. Plan weddings abroad for couples anywhere in the world.',
     certification: 'Destination Wedding Specialist (DWS)',
     subjects: [
@@ -106,10 +192,21 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Running Your Business',
     ],
     workload: '8 hours of reading and assignments, usually completed over 4 to 6 months with up to 12 months to complete',
+    googleAds: {
+      programName: 'Destination Weddings',
+      programDescription: 'Plan Weddings Abroad',
+      areaOfStudy: 'Wedding Planning',
+      contextualKeywords: [
+        'destination wedding planning',
+        'destination wedding planner',
+        'destination wedding planner certification',
+        'international weddings',
+      ],
+    },
   },
   fd: {
     name: 'Floral Design Course',
-    url: `${baseUrl}/online-event-courses/floral-design.`,
+    url: `${baseUrl}/online-event-courses/floral-design`,
     description: 'Become a certified floral designer with QC\'s online course. Create wedding and event florals, vase arrangments and learn plant care to open your own floral business or work in a flower shop.',
     certification: 'International Floral Design Professional™ (IFDP™)',
     subjects: [
@@ -121,10 +218,22 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Advanced Floral Designs',
     ],
     workload: 'About 25 hours of reading, practical assignments, quizzes and video tutorials. Students have 12 months to complete the course, and most finish in 3-6 months working part time.',
+    googleAds: {
+      programName: 'Floral Design',
+      programDescription: 'Create Floral Designs',
+      areaOfStudy: 'Floral Design',
+      contextualKeywords: [
+        'floral design',
+        'floral design course',
+        'florist certification',
+        'wedding flowers',
+        'become a florist',
+      ],
+    },
   },
   ve: {
     name: 'Virtual Event Planning Course',
-    url: `${baseUrl}/online-event-courses/virtual-event-planning.`,
+    url: `${baseUrl}/online-event-courses/virtual-event-planning`,
     description: 'Speciality training for event planners to learn the logistics of planning engaging online events for any client or business.',
     certification: 'Certificate of Completion',
     subjects: [
@@ -146,6 +255,17 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Successful Project Management',
     ],
     workload: 'About 20 hours of reading, assignments, quizzes and video instruction, usually completed in 3-6 months. Students have up to 12 months to complete the course.',
+    googleAds: {
+      programName: 'Grow Your Event Business',
+      programDescription: 'Attract More Clients',
+      areaOfStudy: 'Business Development',
+      contextualKeywords: [
+        'event planning business',
+        'grow event planning business',
+        'event planner marketing',
+        'event business branding',
+      ],
+    },
   },
   fl: {
     name: 'Festivals and Live Events Course',
@@ -158,6 +278,17 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Partnerships and Working with Vendors',
     ],
     workload: '7 hours of reading and 5 hours of assignments, usually completed over 3 to 6 months. Students have up to 12 months to complete the course.',
+    googleAds: {
+      programName: 'Festivals & Live Events',
+      programDescription: 'Plan Festivals & Concerts',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'festival planning',
+        'live event planning',
+        'concert planning',
+        'festival planner certification',
+      ],
+    },
   },
   pe: {
     name: 'Promotional Event Planning',
@@ -170,6 +301,18 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
       'Trends and Technology',
     ],
     workload: 'About 8 hours of reading, video instrucitona and practical assignments, usually completed over 3 to 6 months. Students have 12 months to complete the course.',
+    googleAds: {
+      programName: 'Promotional Events',
+      programDescription: 'Plan Brand Activations',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'promotional event planning',
+        'brand activation',
+        'experiential marketing',
+        'pop-up events',
+        'product launch events',
+      ],
+    },
   },
   aa: {
     name: 'All Access Program',
@@ -178,6 +321,18 @@ export const dataMap: Readonly<Record<CourseCode, CourseData>> = {
     certification: 'Master Planner Certificate (MPC)',
     subjects: undefined,
     workload: 'Students have a full year to complete the program with extensions available upon request.',
+    googleAds: {
+      programName: 'All Access Program',
+      programDescription: 'Master Every Event Type',
+      areaOfStudy: 'Event Planning',
+      contextualKeywords: [
+        'event planning courses',
+        'wedding planning courses',
+        'event planning certification',
+        'master planner certificate',
+        'online event planning school',
+      ],
+    },
   },
   tt: {
     name: 'Travel and Tourism',
