@@ -1,5 +1,5 @@
 export interface GoogleAdsAccount {
-  /** Google tag ID (e.g., AW-123456789) */
+  /** Google Ads destination ID (e.g., AW-123456789). The account must be a destination of the Google tag container. */
   id: string;
   /** Conversion action labels. Conversions without a label aren't sent to this account. */
   conversionLabels: {
