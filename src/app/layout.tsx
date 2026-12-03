@@ -9,6 +9,7 @@ import { LayoutClient } from './layoutClient';
 import { isUserValues } from '@/domain/userValues';
 import { neueHaasDisplay, neueHaasText } from '@/fonts';
 import { getServerData } from '@/lib/getServerData';
+import { googleAdsAccounts } from '@/lib/googleAdsAccounts';
 import { decodeJwt } from '@/lib/jwt';
 import { Provider } from '@/providers';
 import { ActiveCampaign } from '@/scripts/activeCampaign';
@@ -38,7 +39,7 @@ const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
   return (
     <html lang="en" className={`${neueHaasText.variable} ${neueHaasDisplay.variable} h-100`}>
       <head>
-        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && <GoogleAnalytics id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} adsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID} userValues={userValues} />}
+        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && <GoogleAnalytics id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} adsIds={googleAdsAccounts.map(a => a.id)} userValues={userValues} />}
         {process.env.NEXT_PUBLIC_FACEBOOK_ID && <Facebook id={process.env.NEXT_PUBLIC_FACEBOOK_ID} userValues={userValues} />}
         {process.env.TIKTOK_ID && <Tiktok id={process.env.TIKTOK_ID} />}
         {process.env.BING_ID && <Bing id={process.env.BING_ID} userValues={userValues} />}
