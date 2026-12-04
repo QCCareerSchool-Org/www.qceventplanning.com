@@ -245,3 +245,11 @@ export const gaSale = (enrollment: Enrollment): void => {
     }
   }
 };
+
+export const gaAdsHistoryPageView = (): void => {
+  for (const account of googleAdsAccounts) {
+    if (account.historyPageViews) {
+      gaEvent('page_view', { send_to: account.id }); // eslint-disable-line camelcase
+    }
+  }
+};
