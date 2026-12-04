@@ -9,16 +9,18 @@ import { resetOptInMonster } from '@/lib/optInMonster';
 
 export const LayoutClient: FC = () => {
   const countRef = useRef(0);
+  const previousUrlRef = useRef<string>(undefined);
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
     if (countRef.current > 0) { // don't run the first time because it's already being tracked in the snippet
       resetOptInMonster();
-      gaAdsHistoryPageView();
+      gaAdsHistoryPageView(previousUrlRef.current);
     }
 
     countRef.current++;
+    previousUrlRef.current = window.location.href;
   }, [ pathname, searchParams ]);
   return null;
 };
