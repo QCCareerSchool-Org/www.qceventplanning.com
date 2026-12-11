@@ -24,7 +24,7 @@ import { PaymentPlanSection } from '@/components/paymentPlanSection';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
 import { AlyssaPerna } from '@/components/tutorImages/alyssaPerna';
-import { MwaiYeboah } from '@/components/tutorImages/mwaiYeboah';
+import { AynsleyNeufeld } from '@/components/tutorImages/aynsleyNeufeld';
 import { VirtualCommunitySection } from '@/components/virtualCommunitySection';
 import type { CourseCode } from '@/domain/courseCode';
 import { getCourseDescription } from '@/domain/courseCode';
@@ -64,14 +64,14 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
             </Hero>
           </div>
           <div className="col-12 col-lg-6">
-            <h2 className="mb-4">Why Choose<br />QC Event School</h2>
-            <p className="lead mb-4">QC's Event &amp; Wedding Planning Certification course provides students with the most comprehensive training available to succeed in the event industry.</p>
+            <h2 className="mb-4">Where the Event &amp; Wedding Planning Course<br />Can Take You</h2>
+            <p className="lead mb-4">QC's Event &amp; Wedding Planning online certification course covers the full event planning process, from client consultations and budgets to wedding-day coordination, risk management, and starting an event business.</p>
             <ul className="mb-0">
-              <li>No previous training required&mdash;our premium event and wedding planning course is designed to take you from beginner to expert</li>
-              <li>Personalized feedback &amp; advice on your assignments from our top industry event planning experts</li>
-              <li>Thriving virtual community to connect with other event planners, get feedback, and gain access to bonus material</li>
-              <li>Built-in business training to help you launch your career and grow your clientele as a certified event and wedding planner</li>
-              <li>Discounts and affiliations with top organizations including Aisle Planner and the International Live Events Association</li>
+              <li><b>Plan weddings and social events.</b> Manage budgets, develop event concepts, select vendors, assess risks and coordinate event-day details for all event types.</li>
+              <li><b>Launch your own planning business.</b> Write a business plan, set your rates, market your services and prepare for clients with 15 practical templates, including contracts and invoices.</li>
+              <li><b>Qualify for event industry jobs.</b> Wedding and event planning skills and certification make you a versatile hire for planning companies, venues, and hotels.</li>
+              <li><b>Graduate fully prepared to book paying clients.</b> Complete realistic client assignments and receive seven rounds of personalized feedback from a working event planner.</li>
+              <li><b>Become a planner that clients return to.</b> Buid lasting client relationships when you can plan every event from the engagement party to anniversaries and family milestones.</li>
             </ul>
           </div>
           <div className="col-12 col-sm-10 col-md-8 col-lg-6">
@@ -109,8 +109,9 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
           <div className="col-12 col-sm-10 col-lg-8 col-xxl-6 text-center">
             <IEWPImage height="166" className="mb-3" title="International Event and Wedding Planning Professional certification logo" />
             <h2 className="text-white mb-3">Event &amp; Wedding Planning Certification</h2>
-            <p className="mb-3">Once you graduate from your online event planning course, you'll receive a certification and be able to use the designation of International Event and Wedding Planning Professional (IEWP). The IEWP Event &amp; Wedding Planning certification is approved by the International Live Events Association and cements your credibility as an established industry professional giving you a competitive edge in your local industry!</p>
-            <p className="mb-0 small gold">International Event and Wedding Planning Professional™</p>
+            <p className="mb-3">When you complete the course, you'll earn the International Event and Wedding Planning Professional (IEWP<sup>TM</sup>). The IEWP<sup>TM</sup> certification is approved by the International Live Events Association (ILEA), a global association for event professionals.</p>
+            <p className="mb-3">You can use the IEWP<sup>TM</sup> designation on your website, business cards, proposals and LinkedIn profile. It shows clients you've completed professional training in planning, vendor management, budgeting, risk management and running a planning business.</p> 
+
           </div>
         </div>
       </div>
@@ -123,22 +124,24 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
           </div>
           <div className="col-12 col-lg-6">
             <p className="mb-3 fst-italic">An International Team of Instructors</p>
-            <h2 className="h3 mb-3">Meet Your New Event &amp; Wedding Planning Instructors</h2>
-            <p className="mb-5">QC is proud to work with leaders of the global event planning industry to develop our courses. Our international team of instructors bring diverse experience and skills to aspiring event planners around the globe.</p>
+            <h2 className="h3 mb-3">Meet the Professional Planners Behind Your Course</h2>
+            <p className="mb-5">QC Event School&apos;s Event &amp; Wedding Planning course is developed in collaboration with working industry professionals. Experienced event and wedding planners review every course lesson to ensure the training is relevant to current industry practices, and every student receives personalized feedback on assignments from a dedicated tutor from QC's team of event experts.
+</p>
             <div className="row g-5">
               <div className="col-12 col-sm-8 col-md-6 col-lg-12 col-xxl-6">
                 <div className="mb-3">
-                  <MwaiYeboah />
+                  <AynsleyNeufeld />
                 </div>
-                <h3 className="h6 mb-3">Mwai Yeboah</h3>
-                <p className="small mb-0">Mwai Yeboah, founder of Love From Mwai and multi-award winning planner, specializes in destination wedding planning. As the lead planner and designer, she transforms weddings and events into immersive experiences for luxury clients worldwide.</p>
+                <h3 className="h6 mb-3">Aynsley Neufeld</h3>
+                <p className="small mb-0">Aynsley Neufeld is a multi-certified event planner and course tutor at QC Event School. She is the founder and lead planner of Weddings by Aynsley, an event coordination firm operating in Manitoba, Canada. Since earning her professional credentials from QC in 2021, Aynsley has specialized in full-service wedding planning, event logistics, and vendor management.
+</p>
               </div>
               <div className="col-12 col-sm-8 col-md-6 col-lg-12 col-xxl-6">
                 <div className="mb-3">
                   <AlyssaPerna />
                 </div>
                 <h3 className="h6 mb-3">Alyssa Perna</h3>
-                <p className="small mb-0">Alyssa Perna, Principal of Experience Marketing and Events, brings over a decade of diverse event operations experience, including multinational conferences, festivals, fundraisers, and various social events.</p>
+                <p className="small mb-0">Alyssa Perna is the Principal Owner and Planner of Experience Marketing and Events, and a course tutor and content expert with QC Event School. Alyssa oversees event operations spanning multinational corporate conferences, public festivals, non-profit fundraisers, and social events based in Greater Cleveland, Ohio.</p>
               </div>
             </div>
           </div>
@@ -167,7 +170,7 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
                 <p>When you take QC&apos;s Event & Wedding Planning course, you can work at your own pace and according to your own schedule. You can become a certified event and wedding planner and start booking clients in under three months! If you want to take your time, you have a full year to complete your lessons and assignments and earn your event planning certification.</p>
               </AccordionFAQ>
               <AccordionFAQ heading="Is QC an accredited online event school?" className="mb-3">
-                <p>Yes! QC Event School is accredited by the Better Business Bureau (BBB), holding the highest possible consumer rating (A+) and a positive 100% consumer ranking. Additionally, QC Event School&apos;s programs are approved by the International Live Events Association (ILEA), recognizing our commitment to high-quality training and industry standards in event education.</p>
+                <p>QC's courses are professional certification programs, not degree programs, so they don’t require the same academic accreditation as colleges and universities. QC's certification programs are approved by the International Live Events Association (ILEA). Additionally, QC Career School, QC Event School's parent organization, is a BBB Accredited Business and has held an A+ rating since 2004. BBB accreditation reflects how a business treats its customers.</p>
                 <p>When you enroll in QC Event School, you can be confident that we have been in business since 1984 and have a superb track record with students and customers.</p>
               </AccordionFAQ>
               <AccordionFAQ heading="Do I need prior training or experience before taking QC's online courses?" className="mb-3">
@@ -178,7 +181,8 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
         </div>
       </div>
     </section>
-    <GetStartedSection title="Ready to Start Your Event & Wedding Planning Career?" text="Become Professionally Certified with QC's Online Event Planning Training" courseCodes={courseCodes} />
+    <GetStartedSection title="Ready to Start Your Event & Wedding Planning Career?" text="Earn your IEWP<sup>TM</sup> Certification Online, at Your Own Pace.
+" courseCodes={courseCodes} />
   </div>
 );
 
