@@ -3,32 +3,38 @@ import type { MetadataRoute } from 'next';
 import path from 'path';
 
 import { siteVideos } from '../videos';
+import { siteUrl } from '@/lib/siteUrl';
 import { escapeXmlObject } from '@/lib/xml';
 
-const prefix = 'https://www.qceventplanning.com';
+// Folders that never map 1:1 to a URL segment
+const isNonRouteSegment = (name: string): boolean => /^(\[|_|@)/u.test(name);
+
+const isNoIndex = async (file: string): Promise<boolean> => {
+  const source = await fs.readFile(file, 'utf8');
+  return /robots:\s*\{[^}]*\bindex:\s*false/u.test(source);
+};
 
 const getAppDirectoryPages = async (filePath = 'src/app'): Promise<MetadataRoute.Sitemap> => {
   const result: MetadataRoute.Sitemap = [];
   const files = await fs.readdir(filePath);
   for (const f of files) {
     const fullname = path.join(filePath, f);
-    const url = getUrl(filePath);
-    if (url.endsWith('/videos/[slug]')) {
-      result.push(...getVideoPages());
-      continue;
-    }
     const stat = await fs.stat(fullname);
     if (stat.isDirectory() && !stat.isSymbolicLink()) {
-      result.push(...await getAppDirectoryPages(fullname));
-    }
-    if (stat.isFile() && (f.endsWith('page.tsx') || f.endsWith('page.jsx'))) {
+      if (getUrl(fullname).endsWith('/videos/[slug]')) {
+        result.push(...getVideoPages());
+      } else if (!isNonRouteSegment(f)) {
+        result.push(...await getAppDirectoryPages(fullname));
+      }
+    } else if (stat.isFile() && /^page\.(tsx|jsx)$/u.test(f)) {
+      if (await isNoIndex(fullname)) {
+        continue;
+      }
+      const url = getUrl(filePath);
       result.push({
         url,
-        lastModified: stat.mtime,
+        // lastModified: stat.mtime,
         priority: getPriority(url),
-        videos: siteVideos
-          .filter(v => v.pages.includes(url))
-          .map(escapeXmlObject),
       });
     }
   }
@@ -40,23 +46,23 @@ const getUrl = (filePath: string): string => {
     .replaceAll('\\', '/')
     .substring(7)
     .replace(/\/\(.*\)/u, '');
-  return `${prefix}${urlPath}`;
+  return `${siteUrl}${urlPath}`;
 };
 
 const getPriority = (url: string): number => {
-  if (url === prefix) {
+  if (url === siteUrl) {
     return 1;
   }
-  if (url === `${prefix}/free-catalog`) {
+  if (url === `${siteUrl}/free-catalog`) {
     return 1;
   }
-  if (url.startsWith(`${prefix}/online-event-courses`)) {
+  if (url.startsWith(`${siteUrl}/online-event-courses`)) {
     return 0.9;
   }
-  if (url === `${prefix}/about-qc`) {
+  if (url === `${siteUrl}/about-qc`) {
     return 0.8;
   }
-  if (url === `${prefix}/contact`) {
+  if (url === `${siteUrl}/contact`) {
     return 0.8;
   }
   return 0.5;
@@ -64,9 +70,11 @@ const getPriority = (url: string): number => {
 
 const getVideoPages = (): MetadataRoute.Sitemap => {
   return siteVideos.map(v => ({
-    url: v.player_loc,
+    url: v.watch_loc,
     lastModified: v.publication_date,
     priority: 0.5,
+    images: [ v.thumbnail_loc ],
+    videos: [ escapeXmlObject(v) ],
   }));
 };
 

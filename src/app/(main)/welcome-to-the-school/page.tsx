@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { redirect } from 'next/navigation';
+import type { FC } from 'react';
 
 import AlexSignatureImage from './alex-myers.png';
 import { Processing } from './processing';
@@ -16,20 +17,20 @@ import { fetchEnrollment } from '@/lib/fetchEnrollment';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 import { createJwt } from '@/lib/jwt';
+import { pinterestPostPurchase } from '@/lib/pinterestConversionAPI';
 import { sendEnrollmentEmail } from '@/lib/sendEnrollmentEmail';
-import type { PageComponent } from '@/serverComponent';
+import { toE164 } from '@/lib/toE164';
 
 export const maxDuration = 60; // Timeout set to 60 seconds
 
 export const metadata: Metadata = {
   title: 'Thank You for Enrolling with QC Event School!',
-  alternates: {
-    canonical: '/welcome-to-the-school',
-  },
+  alternates: { canonical: '/welcome-to-the-school' },
+  robots: { index: false },
 };
 
-const WelcomeToTheSchoolPage: PageComponent = async props => {
-  const { date, clientIp, fbc, fbp, userAgent, userValues } = await getServerData(props.searchParams);
+const WelcomeToTheSchoolPage: FC<PageProps<'/welcome-to-the-school'>> = async props => {
+  const { date, clientIp, fbc, fbp, epik, userAgent } = await getServerData(props.searchParams);
   const searchParams = await props.searchParams;
   const enrollmentIdParam = getParam(searchParams.enrollmentId);
   const codeParam = getParam(searchParams.code);
@@ -49,11 +50,15 @@ const WelcomeToTheSchoolPage: PageComponent = async props => {
     redirect('/');
   }
 
-  const enrollment = enrollmentResult.value;
-
-  if (!enrollment.success) {
+  if (!enrollmentResult.value.success) {
     redirect('/');
   }
+
+  const enrollment = {
+    ...enrollmentResult.value,
+    // normalize to E.164 when possible, keeping the original value otherwise
+    telephoneNumber: toE164(enrollmentResult.value.telephoneNumber, enrollmentResult.value.countryCode) ?? enrollmentResult.value.telephoneNumber,
+  };
 
   let jwt: string | null = null;
 
@@ -71,11 +76,19 @@ const WelcomeToTheSchoolPage: PageComponent = async props => {
       console.error(err);
     }
 
-    // Facebook
     if (enrollment.transactionTime === null || new Date(date).getTime() - enrollment.transactionTime.getTime() < 7 * 24 * 60 * 60 * 1000) {
+      const source = 'https://www.qceventplanning.com/welcome-to-the-school';
+
+      // Facebook
       try {
-        const source = 'https://www.qceventplanning.com/welcome-to-the-school';
         await fbPostPurchase(enrollment, source, clientIp, userAgent, fbc, fbp);
+      } catch (err) {
+        console.error(err);
+      }
+
+      // Pinterest
+      try {
+        await pinterestPostPurchase(enrollment, source, clientIp, userAgent, epik);
       } catch (err) {
         console.error(err);
       }
@@ -87,8 +100,8 @@ const WelcomeToTheSchoolPage: PageComponent = async props => {
       console.error(addActiveCampaignResult.error);
     }
 
+    // the enrollment supplies every user value, so nothing is kept from the existing cookie
     const newUserValues: UserValues = {
-      ...userValues,
       emailAddress: enrollment.emailAddress,
       firstName: enrollment.firstName,
       lastName: enrollment.lastName,

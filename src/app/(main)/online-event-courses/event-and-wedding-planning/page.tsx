@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import type { FC } from 'react';
 import { BiAward, BiBookContent, BiCheckSquare, BiHeadphone, BiHourglass } from 'react-icons/bi';
 
 import { CareerPathsSection } from './_components/careerPathsSection';
@@ -18,6 +19,7 @@ import IEWPImage from '@/components/certifications/iewp.svg';
 import type { CourseGlanceRow } from '@/components/courseGlanceSection';
 import { CourseGlanceSection } from '@/components/courseGlanceSection';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -32,26 +34,26 @@ import { VirtualCommunitySection } from '@/components/virtualCommunitySection';
 import type { CourseCode } from '@/domain/courseCode';
 import { getCourseDescription } from '@/domain/courseCode';
 import { getServerData } from '@/lib/getServerData';
-import type { PageComponent } from '@/serverComponent';
 
 const courseCode: CourseCode = 'ep';
 const courseCodes: CourseCode[] = [ courseCode ];
 const testimonialIds: TestimonialId[] = [ 'TE-0006', 'TE-0003', 'TE-0004', 'TE-0005', 'TE-0002', 'TE-0017' ];
 
 export const metadata: Metadata = {
-  title: 'Event & Wedding Planning Course',
+  title: 'Online Event & Wedding Planning Course | IEWP™ Certification',
   description: getCourseDescription(courseCode),
   alternates: {
     canonical: '/online-event-courses/event-and-wedding-planning',
   },
 };
 
-const EventAndWeddingPlanningPage: PageComponent = async () => {
+const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and-wedding-planning'>> = async () => {
   const { countryCode } = await getServerData();
 
   return (
     <>
       <CourseJsonLd courseCode={courseCode} showPrice />
+      <GAViewItem courseCodes={courseCodes} />
       <section className="half-padding-top">
         <div className="container">
           <div className="row justify-content-center">
@@ -59,7 +61,12 @@ const EventAndWeddingPlanningPage: PageComponent = async () => {
               <Hero src={HeroImage} priority objectPosition="80% 0">
                 <CourseType className="mb-2 mb-xl-4">Foundation Course</CourseType>
                 <h1 className="mb-2 mb-xl-4">Event &amp; Wedding Planning</h1>
-                <p className="h5 mb-3 mb-xl-5">Become a Certified Event &amp; Wedding Planner</p>
+                <div className="row">
+                  <div className="col-12 col-md-10 col-lg-8 col-xl-6">
+                    <p className="h5 mb-2">Become a Certified Event &amp; Wedding Planner</p>
+                    <p className="mb-3 mb-xl-5">QC Event School's Event & Wedding Planning course is a self-paced online certification for beginners and experienced planners. Learn to plan weddings, parties, and special events with dedicated training and templates to launch your own business.</p>
+                  </div>
+                </div>
                 <div className="d-flex justify-content-center justify-content-md-start">
                   <HeroButtons courseCodes={courseCodes} />
                 </div>

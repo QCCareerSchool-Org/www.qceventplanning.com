@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { FC } from 'react';
 
 import { Header } from '../header';
 import CertificationBackgroundImage from './cert-bg.jpg';
@@ -17,6 +18,7 @@ import { AislePlannerSection } from '@/components/aislePlannerSection';
 import { BackgroundImage } from '@/components/backgroundImage';
 import IFDPImage from '@/components/certifications/ifdp.svg';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -31,7 +33,6 @@ import { VirtualCommunitySection } from '@/components/virtualCommunitySection';
 import type { CourseCode } from '@/domain/courseCode';
 import { getCourseDescription } from '@/domain/courseCode';
 import { getServerData } from '@/lib/getServerData';
-import type { PageComponent } from '@/serverComponent';
 
 const courseCode: CourseCode = 'fd';
 const courseCodes: CourseCode[] = [ courseCode ];
@@ -44,12 +45,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/floral-design-overview' },
 };
 
-const FloralDesignPage: PageComponent = async props => {
+const FloralDesignPage: FC<PageProps<'/floral-design-overview'>> = async props => {
   const { countryCode } = await getServerData(props.searchParams);
 
   return (
     <div className={styles.page}>
       <CourseJsonLd courseCode={courseCode} showPrice />
+      <GAViewItem courseCodes={courseCodes} />
       <Header buttonContent={<>Enroll <span className="d-none d-sm-inline"> Now</span></>} buttonHref={enrollUrl} buttonClass={`btn btn-primary btn-md`} buttonAlwaysVisible={true} />
       <section className="half-padding-top bg-light">
         <div className="container">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
+import type { FC } from 'react';
 import { Suspense } from 'react';
 import { ToastContainer } from 'react-toastify';
 
@@ -14,11 +15,10 @@ import { ActiveCampaign } from '@/scripts/activeCampaign';
 import { Bing } from '@/scripts/bing';
 import { ChatGPT } from '@/scripts/chatgpt';
 import { Facebook } from '@/scripts/facebook';
-import { GoogleAnalytics } from '@/scripts/googleAnalytics';
+import { GoogleTag } from '@/scripts/googleTag';
 import { OptInMonster } from '@/scripts/optInMonster';
 import { Pinterest } from '@/scripts/printerest';
 import { Tiktok } from '@/scripts/tiktok';
-import type { LayoutComponent } from '@/serverComponent';
 
 import './global.scss';
 import './chos.scss';
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.qceventplanning.com'),
 };
 
-const RootLayout: LayoutComponent = async ({ children }) => {
+const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
   const { clientIp } = await getServerData();
   const jwt = (await cookies()).get('user')?.value;
   const result = jwt ? await decodeJwt(jwt) : undefined;
@@ -38,7 +38,7 @@ const RootLayout: LayoutComponent = async ({ children }) => {
   return (
     <html lang="en" className={`${neueHaasText.variable} ${neueHaasDisplay.variable} h-100`}>
       <head>
-        {process.env.GOOGLE_ANALYTICS_ID && <GoogleAnalytics id={process.env.GOOGLE_ANALYTICS_ID} adsId={process.env.GOOGLE_ADS_ID} userValues={userValues} />}
+        {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && <GoogleTag id={process.env.NEXT_PUBLIC_GOOGLE_TAG_ID} userValues={userValues} />}
         {process.env.NEXT_PUBLIC_FACEBOOK_ID && <Facebook id={process.env.NEXT_PUBLIC_FACEBOOK_ID} userValues={userValues} />}
         {process.env.TIKTOK_ID && <Tiktok id={process.env.TIKTOK_ID} />}
         {process.env.BING_ID && <Bing id={process.env.BING_ID} userValues={userValues} />}

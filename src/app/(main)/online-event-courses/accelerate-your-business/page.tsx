@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import type { FC } from 'react';
 
 import DesktopImage from './desktop.jpg';
 import HeroImage from './hero.jpg';
@@ -10,6 +11,7 @@ import WhyQCImage from './why-qc.jpg';
 import { AccordionFAQ } from '@/components/accordionFAQ';
 import { BackgroundImage } from '@/components/backgroundImage';
 import { CourseType } from '@/components/courseType';
+import { GAViewItem } from '@/components/gaViewItem';
 import { GetStartedSection } from '@/components/getStartedSection';
 import { GoogleReviewSection } from '@/components/googleReviewSection';
 import { Hero } from '@/components/hero';
@@ -21,7 +23,6 @@ import { TestimonialWallSection } from '@/components/testimonialWallSection';
 import { VirtualCommunitySection } from '@/components/virtualCommunitySection';
 import type { CourseCode } from '@/domain/courseCode';
 import { getCourseDescription } from '@/domain/courseCode';
-import type { PageComponent } from '@/serverComponent';
 
 const courseCode: CourseCode = 'eb';
 const courseCodes: CourseCode[] = [ courseCode ];
@@ -35,9 +36,10 @@ export const metadata: Metadata = {
   },
 };
 
-const AccelerateYourBusinessPage: PageComponent = () => (
+const AccelerateYourBusinessPage: FC<PageProps<'/online-event-courses/accelerate-your-business'>> = () => (
   <div className={styles.page}>
     <CourseJsonLd courseCode={courseCode} showPrice />
+    <GAViewItem courseCodes={courseCodes} />
     <section className="half-padding-top">
       <div className="container">
         <div className="row justify-content-center g-s">

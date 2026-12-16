@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import type { FC } from 'react';
 
 import { getVideo } from '..';
+import { Player } from './player';
+import { Transcript } from './transcript';
 import { VideoJsonLD } from '@/components/jsonLd/videoObject';
-import type { GenerateMetadata, PageComponent } from '@/serverComponent';
+import type { GenerateMetadata } from '@/serverComponent';
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type Props = {
-  slug: string;
-};
-
-export const generateMetadata: GenerateMetadata<Props> = async ({ params }): Promise<Metadata> => {
+export const generateMetadata: GenerateMetadata<'/videos/[slug]'> = async ({ params }): Promise<Metadata> => {
   const p = await params;
   const video = getVideo(p.slug);
 
@@ -21,11 +19,16 @@ export const generateMetadata: GenerateMetadata<Props> = async ({ params }): Pro
   return {
     title: video.title,
     description: video.description,
-    alternates: { canonical: video.player_loc },
+    alternates: { canonical: video.watch_loc },
+    openGraph: {
+      images: [
+        { url: video.thumbnail_loc },
+      ],
+    },
   };
 };
 
-const VideoPlayerPage: PageComponent<Props> = async ({ params }) => {
+const VideoPlayerPage: FC<PageProps<'/videos/[slug]'>> = async ({ params }) => {
   const p = await params;
   const video = getVideo(p.slug);
 
@@ -39,10 +42,15 @@ const VideoPlayerPage: PageComponent<Props> = async ({ params }) => {
       <section className="bg-light pt-4">
         <div className="container">
           <h1 className="mb-3">{video.title}</h1>
-          <p className="lead mb-3">{video.description}</p>
-          <div className="ratio ratio-16x9">
-            <video src={video.content_loc} poster={video.thumbnail_loc} controls preload="metadata" />
+          <div className="ratio ratio-16x9 mb-3">
+            <Player video={video} />
           </div>
+          <p className="lead mb-0">{video.description}</p>
+          {video.transcript && (
+            <Transcript>
+              {video.transcript.map((t, i) => <p key={i}>{t}</p>)}
+            </Transcript>
+          )}
         </div>
       </section>
     </>

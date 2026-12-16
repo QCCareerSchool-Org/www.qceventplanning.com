@@ -4,15 +4,13 @@ import type { VideoObject, WithContext } from 'schema-dts';
 interface Props {
   /** unique identifier */
   slug: string;
-  /** the pages this video appears on */
-  pages: string[];
   title: string;
   thumbnail_loc: string;
   description: string;
   /** Direct URL to the video file */
   content_loc: string;
-  /** URL to the player page (leave undefined for default) */
-  player_loc: string;
+  /** URL to an embeddable player, if there is one (must not be the watch page) */
+  player_loc?: string;
   /** Duration in seconds */
   duration: number;
   expiration_date?: string | Date;
