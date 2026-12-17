@@ -85,8 +85,8 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
             <div className="col-12 col-sm-10 col-lg-8 col-xxl-6 text-center">
               <IEWPImage height="166" className="mb-3" title="International Event and Wedding Planning Professional certification logo" />
               <h2 className="text-white mb-3">Event &amp; Wedding Planning Certification</h2>
-              <p className="mb-3">When you complete the course, you'll earn the International Event and Wedding Planning Professional (IEWP<sup>TM</sup>). The IEWP<sup>TM</sup> certification is approved by the International Live Events Association (ILEA), a global association for event professionals.</p>
-              <p className="mb-3">You can use the IEWP<sup>TM</sup> designation on your website, business cards, proposals and LinkedIn profile. It shows clients you've completed professional training in planning, vendor management, budgeting, risk management and running a planning business.</p>
+              <p className="mb-3">When you complete the course, you'll earn the International Event and Wedding Planning Professional (IEWP™). The IEWP certification is approved by the International Live Events Association (ILEA), a global association for event professionals.</p>
+              <p className="mb-3">You can use the IEWP designation on your website, business cards, proposals and LinkedIn profile. It shows clients you've completed professional training in planning, vendor management, budgeting, risk management and running a planning business.</p>
             </div>
           </div>
         </div>
@@ -139,7 +139,7 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
                   <p>Many successful event planners increase their income by offering multiple services. After completing QC&apos;s Event & Wedding Planning course, you can expand your business by taking additional courses in <strong>Floral Design</strong>, <strong>Event Decor</strong> or <strong>Luxury Wedding Planning</strong>.</p>
                 </AccordionFAQ>
                 <AccordionFAQ heading="Do I need a degree to become an event planner?" className="mb-3">
-                  <p>No! QC&apos;s Event & Wedding Planning course will teach you how to become an event and wedding planner without an expensive event planning degree. When you graduate, you will receive a certificate designating you as an Event and Wedding Planning Professional (IEWP). Your event and wedding planner certification will show clients that you have all the skills and knowledge you need to plan spectacular events, and set you apart in the event planning industry.</p>
+                  <p>No! QC&apos;s Event & Wedding Planning course will teach you how to become an event and wedding planner without an expensive event planning degree. When you graduate, you will receive a certificate designating you as an Event and Wedding Planning Professional (IEWP™). Your event and wedding planner certification will show clients that you have all the skills and knowledge you need to plan spectacular events, and set you apart in the event planning industry.</p>
                 </AccordionFAQ>
                 <AccordionFAQ heading="How long does it take to become an event planner?" className="mb-3">
                   <p>When you take QC&apos;s Event & Wedding Planning course, you can work at your own pace and according to your own schedule. You can become a certified event and wedding planner and start booking clients in 3 to 6 months! If you want to take your time, you have a full year to complete your lessons and assignments and earn your event planning certification.</p>
