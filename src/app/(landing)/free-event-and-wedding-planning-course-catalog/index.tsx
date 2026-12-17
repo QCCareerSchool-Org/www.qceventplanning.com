@@ -14,6 +14,7 @@ import DownloadIcon from '@/components/download.svg';
 import { HomeHeroImage } from '@/components/homeHeroImage';
 import { PromoSection } from '@/components/promoSection';
 import { TestimonialSection } from '@/components/testimonialSection';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import type { getServerData } from '@/lib/getServerData';
 
@@ -32,8 +33,7 @@ interface Props {
 
 export const FreeEventAndWeddingPlanningCatalog: FC<Props> = async props => {
   const { countryCode, date } = props.data;
-  const gclid = getParam(props.searchParams.gclid);
-  const msclkid = getParam(props.searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(Promise.resolve(props.searchParams));
   const utmSource = getParam(props.searchParams.utm_source);
   const utmMedium = getParam(props.searchParams.utm_medium);
   const utmCampaign = getParam(props.searchParams.utm_campaign);
@@ -59,7 +59,10 @@ export const FreeEventAndWeddingPlanningCatalog: FC<Props> = async props => {
                       requiredIds={[ 32n ]}
                       optionalIds={[ 25n ]}
                       gclid={gclid}
+                      gbraid={gbraid}
+                      wbraid={wbraid}
                       msclkid={msclkid}
+                      sessionAttributes={sessionAttributes}
                       utmSource={utmSource}
                       utmMedium={utmMedium}
                       utmCampaign={utmCampaign}

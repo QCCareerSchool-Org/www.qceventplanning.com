@@ -3,9 +3,9 @@ import type { FC } from 'react';
 
 import QIcon from './icons/q-logo.svg';
 import styles from './meetOurTeamSection.module.scss';
+import AshliScaleImage from '@/components/employees/ashli-scale.jpg';
 import JoannePendonImage from '@/components/employees/joanne-pendon.jpg';
 import LucieDemersImage from '@/components/employees/lucie-demers.jpg';
-import AshliScaleImage from '@/components/employees/ashli-scale.jpg';
 import { ImageCircle } from '@/components/imageCircle';
 
 interface Props {
