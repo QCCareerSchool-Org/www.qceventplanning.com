@@ -30,5 +30,5 @@ BrevoConversations('setColors', {
     visitorBubbleBg: '#0013de', /* visitor's message bubble color */
     agentBubbleBg: '#ddd', /* agent's message bubble color */
 });
-BrevoConversations('updateIntegrationData', { school: 'QC Design School' });
+BrevoConversations('updateIntegrationData', { school: 'QC Event School' });
 `;

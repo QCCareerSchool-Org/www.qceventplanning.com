@@ -6,7 +6,7 @@ import { siteVideos } from '@/videos';
 
 export const metadata: Metadata = {
   title: 'Videos',
-  description: 'A list of QC Design School\'s videos',
+  description: 'A list of QC Event School\'s videos',
   alternates: { canonical: '/videos' },
 };
 
