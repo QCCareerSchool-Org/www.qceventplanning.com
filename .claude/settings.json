@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npx tsc --noEmit -p . 2>&1 | Select-Object -Last 20; \"tsc exit: $LASTEXITCODE\"; npm run lint 2>&1 | Select-Object -Last 20; \"lint exit: $LASTEXITCODE\")",
+      "PowerShell(npx eslint --fix __tests__/fetchLead.test.ts; \"eslint exit: $LASTEXITCODE\"; npx jest __tests__/fetchLead.test.ts 2>&1 | Select-String \"Tests:\"; git diff --stat)"
+    ]
+  }
+}

@@ -7,10 +7,10 @@ import ChartIcon from './icon-chart.svg';
 import styles from './index.module.scss';
 import { ActiveCampaginForm } from '@/components/activeCampaignForm';
 import CheckIcon from '@/components/check.svg';
+import type { AdClickData } from '@/lib/getAdClick';
 
 interface Props {
-  gclid?: string;
-  msclkid?: string;
+  adClick: AdClickData;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -38,8 +38,7 @@ export const HeroSection: FC<Props> = props => {
                   successLocation={`${process.env.NEXT_PUBLIC_HOST ?? 'https://www.qceventplanning.com'}/free-event-planning-webinar/thank-you`}
                   requiredIds={[ 46n ]}
                   optionalIds={[ 45n ]}
-                  gclid={props.gclid}
-                  msclkid={props.msclkid}
+                  {...props.adClick}
                   utmSource={props.utmSource}
                   utmMedium={props.utmMedium}
                   utmCampaign={props.utmCampaign}

@@ -22,6 +22,7 @@ import { TestimonialWallSection } from '@/components/testimonialWallSection';
 import { DarcieGarcia } from '@/components/tutorImages/darcieGarcia';
 import { ReneeTucci } from '@/components/tutorImages/reneeTucci';
 import type { CourseCode } from '@/domain/courseCode';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -38,8 +39,7 @@ const testimonialIds: TestimonialId[] = [ 'TE-0020', 'TE-0021', 'TE-0012', 'TE-0
 const FreeFloralDesignCatalogPage: FC<PageProps<'/free-floral-design-course-catalog'>> = async props => {
   const searchParams = await props.searchParams;
   const { countryCode, date } = await getServerData(props.searchParams);
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -66,7 +66,10 @@ const FreeFloralDesignCatalogPage: FC<PageProps<'/free-floral-design-course-cata
                       requiredIds={[ 42n ]}
                       optionalIds={[ 27n ]}
                       gclid={gclid}
+                      gbraid={gbraid}
+                      wbraid={wbraid}
                       msclkid={msclkid}
+                      sessionAttributes={sessionAttributes}
                       utmSource={utmSource}
                       utmMedium={utmMedium}
                       utmCampaign={utmCampaign}

@@ -12,6 +12,7 @@ import styles from './page.module.scss';
 import CheckIcon from '@/components/check.svg';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -27,8 +28,7 @@ const testimonialIds: TestimonialId[] = [ 'TE-0013', 'TE-0002', 'TE-0003', 'TE-0
 const WebinarPage: FC<PageProps<'/free-event-planning-webinar'>> = async props => {
   const searchParams = await props.searchParams;
   const { countryCode } = await getServerData(props.searchParams);
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const adClick = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -40,7 +40,7 @@ const WebinarPage: FC<PageProps<'/free-event-planning-webinar'>> = async props =
   return (
     <>
       <Header buttonContent={<><span className={styles.headerButtonSmallText}>Watch Now</span><span className={styles.headerButtonLargeText}><span className="text-primary"><CheckIcon height="16" className="me-2" style={{ position: 'relative', top: -1 }} /></span>Watch the Webinar</span></>} />
-      <HeroSection gclid={gclid} msclkid={msclkid} utmSource={utmSource} utmMedium={utmMedium} utmCampaign={utmCampaign} utmContent={utmContent} utmTerm={utmTerm} referrer={referrer} countryCode={countryCode} />
+      <HeroSection adClick={adClick} utmSource={utmSource} utmMedium={utmMedium} utmCampaign={utmCampaign} utmContent={utmContent} utmTerm={utmTerm} referrer={referrer} countryCode={countryCode} />
       <MeetInstructorSection />
       <WhatYoullLearnSection />
       <AboutQCSection />
