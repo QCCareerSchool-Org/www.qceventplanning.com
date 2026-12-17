@@ -22,7 +22,10 @@ interface Props {
   buttonClassName?: string;
   placeholders?: boolean;
   gclid?: string;
+  gbraid?: string;
+  wbraid?: string;
   msclkid?: string;
+  sessionAttributes?: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -115,7 +118,10 @@ export const BrevoForm: FC<Props> = props => {
       {typeof props.emailTemplateId !== 'undefined' && <input type="hidden" name="emailTemplateId" value={props.emailTemplateId} />}
       <input type="text" defaultValue="" name={`hp_${randomName}`} style={{ position: 'absolute', left: -9999, top: 'auto', width: 1, height: 1, overflow: 'hidden' }} tabIndex={-1} autoComplete="one-time-code" />
       {props.gclid && <input type="hidden" name="gclid" value={props.gclid} />}
+      {props.gbraid && <input type="hidden" name="gbraid" value={props.gbraid} />}
+      {props.wbraid && <input type="hidden" name="wbraid" value={props.wbraid} />}
       {props.msclkid && <input type="hidden" name="msclkid" value={props.msclkid} />}
+      {props.sessionAttributes && <input type="hidden" name="sessionAttributes" value={props.sessionAttributes} />}
       {props.utmSource && <input type="hidden" name="utmSource" value={props.utmSource} />}
       {props.utmMedium && <input type="hidden" name="utmMedium" value={props.utmMedium} />}
       {props.utmCampaign && <input type="hidden" name="utmCampaign" value={props.utmCampaign} />}
