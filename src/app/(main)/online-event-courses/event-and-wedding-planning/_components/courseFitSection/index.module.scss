@@ -1,0 +1,47 @@
+.card {
+  --bs-card-border-color: var(--qc-color-light-stroke);
+  --bs-card-border-radius: 2rem;
+  --bs-card-inner-border-radius: 2rem;
+}
+
+.icon {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto 1.5rem;
+}
+
+.alternativeIcon {
+  color: var(--qc-color-light-stroke);
+}
+
+// the certification logos are pale gold for use on dark backgrounds
+.certification {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  filter: brightness(0);
+  opacity: 0.6;
+}
+
+.suggestion {
+  color: var(--qc-color-navy);
+  font-weight: 600;
+
+  a {
+    color: var(--qc-color-dark-gold);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (min-width: 576px) {
+  .card {
+    --bs-card-spacer-x: 3rem;
+    --bs-card-spacer-y: 2.5rem;
+  }
+}
