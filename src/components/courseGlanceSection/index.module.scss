@@ -1,0 +1,60 @@
+.tableWrapper {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--qc-color-light);
+}
+
+// keep the table distinct from the section when the section itself is pale grey
+:global(.bg-light) .tableWrapper {
+  background-color: #fff;
+}
+
+// the photos have white backgrounds; blend them into whatever colour the section is
+.image {
+  mix-blend-mode: multiply;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--qc-color-dark-blue);
+  --bs-table-border-color: #ebecee;
+
+  th,
+  td {
+    padding: 1.25rem 1rem;
+    vertical-align: top;
+  }
+
+  th {
+    width: 42%;
+    border-right: var(--bs-border-width) solid var(--bs-table-border-color);
+    font-weight: 600;
+  }
+
+  tr:last-child th,
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  margin-right: 0.5rem;
+  color: var(--qc-color-gold);
+}
+
+@media (min-width: 576px) {
+  .table {
+    th,
+    td {
+      padding: 1.5rem;
+    }
+
+    th {
+      width: 38%;
+    }
+  }
+}

@@ -12,9 +12,11 @@ import { getServerData } from '@/lib/getServerData';
 interface Props {
   courseCodes: CourseCode[];
   className?: string;
+  /** hide the certification, guarantee, and lifetime access blurbs, e.g. when the page covers them elsewhere */
+  hideBenefits?: boolean;
 }
 
-const PaymentPlanSectionBase: FC<Props> = async ({ courseCodes, className }) => {
+const PaymentPlanSectionBase: FC<Props> = async ({ courseCodes, className, hideBenefits }) => {
   const { countryCode, provinceCode } = await getServerData();
   const price = await fetchPrice(courseCodes, countryCode, provinceCode, undefined, undefined, process.env.FIREWALL_BYPASS_SECRET);
   if (!price.success) {
@@ -41,7 +43,7 @@ const PaymentPlanSectionBase: FC<Props> = async ({ courseCodes, className }) => 
             <Part price={price.value} href={href} />
           </div>
         </div>
-        <PaymentSectionGuarantee />
+        <PaymentSectionGuarantee hideBenefits={hideBenefits} />
       </div>
     </section>
   );

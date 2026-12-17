@@ -13,7 +13,7 @@ import { getServerData } from '@/lib/getServerData';
 
 export const metadata: Metadata = {
   title: 'You\'re officially back in the loop!',
-  description: 'Thanks for updating your preferences. We\'ll keep sending you design tips, student success stories, exclusive offers, and updates from QC Design School.',
+  description: 'Thanks for updating your preferences. We\'ll keep sending you student success stories, exclusive offers, and updates from QC Event School.',
   alternates: { canonical: '/email-preferences-yes' },
   robots: { index: false },
 };
