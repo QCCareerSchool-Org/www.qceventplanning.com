@@ -30,12 +30,13 @@ describe('fetchLead', () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => Promise.resolve(lead),
-    } as Response);
+    });
 
     const result = await fetchLead(validLeadId);
 
     expect(fetchMock).toHaveBeenCalledWith(
       'https://leads.qccareerschool.com/leads/123e4567-e89b-12d3-a456-426614174000',
+      { headers: undefined, signal: undefined },
     );
     expect(isSuccessResult(result)).toBe(true);
     expect(result.success).toBe(true);
@@ -44,10 +45,25 @@ describe('fetchLead', () => {
     }
   });
 
+  it('sends the firewall bypass secret and abort signal when given', async () => {
+    fetchMock.mockResolvedValue({
+      ok: true,
+      json: async () => Promise.resolve(lead),
+    });
+    const controller = new AbortController();
+
+    await fetchLead(validLeadId, controller.signal, 'secret');
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.any(String),
+      { headers: { 'X-Firewall-Bypass-Secret': 'secret' }, signal: controller.signal },
+    );
+  });
+
   it('returns a failure result when the response is not ok', async () => {
     fetchMock.mockResolvedValue({
       ok: false,
-    } as Response);
+    });
 
     const result = await fetchLead(validLeadId);
 
@@ -62,7 +78,7 @@ describe('fetchLead', () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => Promise.resolve({ leadId: validLeadId }),
-    } as Response);
+    });
 
     const result = await fetchLead(validLeadId);
 
@@ -108,7 +124,7 @@ describe('fetchLeadFromString', () => {
     fetchMock.mockResolvedValue({
       ok: true,
       json: async () => Promise.resolve(lead),
-    } as Response);
+    });
 
     const result = await fetchLeadFromString(validLeadId);
 
