@@ -6,24 +6,35 @@
 import Link from 'next/link';
 import type { FC } from 'react';
 
+import styles from './index.module.scss';
 import Part1Image from './part-1.jpg';
 import Part2Image from './part-2.jpg';
 import Part3Image from './part-3.jpg';
 import Part4Image from './part-4.jpg';
 import Part5Image from './part-5.jpg';
 import Part6Image from './part-6.jpg';
+import { ChatLink } from '@/components/chatLink';
 import { CourseOutline } from '@/components/courseOutline';
+import { EmailLink } from '@/components/emailLink';
+import { TelephoneLink } from '@/components/telephoneLink';
 
-export const OutlineSection: FC = () => (
-  <section id="outline" className="bg-light">
+interface Props {
+  countryCode: string;
+}
+
+export const OutlineSection: FC<Props> = ({ countryCode }) => (
+  <section id="outline" className={`${styles.outline} bg-light`}>
     <div className="container">
-      <div className="row justify-content-center g-s">
+      <div className="row justify-content-center g-5">
         <div className="col-12 col-xl-10 text-center">
-          <h2 className="mb-3">Course Outline</h2>
-          <p className="lead mb-0">The Corporate Event Planning Course is divided into 6 parts, each comprising separate training units.</p>
+          <h2 className="mb-3">
+            <span className="d-block">Here's What You'll Learn</span>{' '}
+            <span className="d-block">Course Outline</span>
+          </h2>
+          <p className="lead mb-0">QC's Corporate Event Planning course walks you through every stage of planning an event, from the first client consultation to day-of coordination. You'll complete six training units, each featuring interactive digital lessons that teach essential skills for effective corporate planning. At the end of each unit, you'll complete a practical, scenario-based assignment, such as creating a client budget or event timeline. Your personal tutor will grade each assignment and provide personalized audio feedback to help you improve your skills.</p>
         </div>
         <div className="col-12 col-xl-10">
-          <CourseOutline title="Introduction to Corporate Event Planning" src={Part1Image} open className="mb-3">
+          <CourseOutline title="Introduction to Corporate Event Planning" src={Part1Image} className="mb-3">
             <ul className="small">
               <li>Discover exciting career opportunities for corporate event planners and explore the path that's right for you</li>
               <li>Study the different types of corporate events, from team-building activities to corporate trade shows, and the unique planning considerations for each one</li>
@@ -78,7 +89,7 @@ export const OutlineSection: FC = () => (
         </div>
         <div className="col-12 col-md-10 col-lg-8 col-xl-7 col-xxl-6 text-center">
           <h3 className="h5 mb-3">Have Questions About the Course?</h3>
-          <p className="lead mb-3">Don't hesitate to reach out to our dedicated student support team for guidance and support. <strong>Your success is our priority!</strong></p>
+          <p className="lead mb-3">Talk to QC's dedicated student support team. Reach out by <ChatLink className="text-reset">live chat</ChatLink>, email at <EmailLink className="text-reset" />, or phone at <TelephoneLink countryCode={countryCode} className="text-reset text-nowrap" />. <strong>Your success is our priority!</strong></p>
           <Link href="/contact-us" className="btn btn-outline-grey">Contact Us</Link>
         </div>
       </div>

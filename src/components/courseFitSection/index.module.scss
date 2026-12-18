@@ -24,6 +24,19 @@
   opacity: 0.6;
 }
 
+.iconCircle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  opacity: 0.6;
+}
+
 .suggestion {
   color: var(--qc-color-navy);
   font-weight: 600;

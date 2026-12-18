@@ -2,6 +2,7 @@ import { courseCodes } from './courseCode';
 import type { Tutor } from './tutor';
 import AlyssaPernaImage from '@/components/tutorImages/images/alyssa-perna.jpg';
 import AnitaDiPaoloImage from '@/components/tutorImages/images/anita-dipaolo.jpg';
+import AynsleyNeufeldImage from '@/components/tutorImages/images/aynsley-neufeld.jpg';
 import DarcieGarciaImage from '@/components/tutorImages/images/darcie-garcia.jpg';
 import HeatherHawesImage from '@/components/tutorImages/images/heather-hawes.jpg';
 import KimberlyJerkinsImage from '@/components/tutorImages/images/kimberly-jerkins.jpg';
@@ -33,9 +34,16 @@ export const tutors: Tutor[] = [
   {
     name: 'Kimberly Jerkins',
     subHeading: 'Co-Owner and Lead Planner of Perfectly You Events',
-    text: 'Kimberly is a QC Event School graduate and holds QC\'s International Event and Wedding Planning (IEWP™) certification. She brings more than two decades of experience managing events and trade shows for corporate, retail, and nonprofit clients. Alongside her daughter, Hallye, she runs Perfectly You Events, a mother-daughter business specializing in planning, coordinating, and decorating weddings and special events throughout North Texas. Kimberly tutors Event & Wedding Planning, Event Decor, Luxury Wedding & Event Planning, Destination Wedding Planning, Festivals & Live Events, and Promotional Event Planning.',
+    text: 'Kimberly is a QC Event School graduate and holds QC\'s International Event and Wedding Planning (IEWP™) certification. She brings more than two decades of experience managing events and trade shows for corporate, retail, and nonprofit clients. Alongside her daughter, Hallye, she runs Perfectly You Events, a mother-daughter business specializing in planning, coordinating, and decorating weddings and special events throughout North Texas. Kimberly tutors Event & Wedding Planning, Event Planning, Wedding Planning, Event Decor, Luxury Wedding & Event Planning, Destination Wedding Planning, Festivals & Live Events, and Promotional Event Planning.',
     src: KimberlyJerkinsImage,
-    courses: [ 'ep', 'cp', 'ed', 'lw', 'dw', 'fl', 'eb', 've', 'pe', 'aa' ],
+    courses: [ 'ep', 'ce', 'wp', 'cp', 'ed', 'lw', 'dw', 'fl', 'eb', 've', 'pe', 'aa' ],
+  },
+  {
+    name: 'Aynsley Neufeld',
+    subHeading: 'Founder and Lead Planner of Weddings by Aynsley',
+    text: 'Aynsley is a multi-certified event planner who earned her professional credentials from QC in 2021. She is the founder and lead planner of Weddings by Aynsley, an event coordination firm in Manitoba, Canada, where she specializes in full-service wedding planning, event logistics, and vendor management. Aynsley tutors Event & Wedding Planning, Event Planning, Wedding Planning, and Event Decor.',
+    src: AynsleyNeufeldImage,
+    courses: [ 'ep', 'ce', 'wp', 'ed' ],
   },
   {
     name: 'Darcie Garcia',

@@ -20,14 +20,26 @@
 @media only screen and (min-width: 768px) {
   .mobileImageWrapper { display: none; }
 
+  /* the image and content share one grid cell, so the hero grows to fit content taller than the image */
+  .wrapper {
+    display: grid;
+  }
+
+  .wrapper > .image,
   .content {
+    grid-area: 1 / 1;
+  }
+
+  .wrapper > .image {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content {
+    position: relative;
+    align-self: center;
     text-align: start;
-    position: absolute;
-    width: 100%;
-    top: 50%;
-    left: 0;
-    transform: translate(0, -50%);
-    padding: 0 2rem;
+    padding: 2rem;
     color: white;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
   }
