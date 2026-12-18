@@ -1,0 +1,20 @@
+.outline {
+  :global(.accordion) {
+    --plus-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23010025' stroke-width='1.5'%3e%3cpath d='M8 1v14M1 8h14'/%3e%3c/svg%3e");
+    --plus-icon-hover: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2323d7bc' stroke-width='1.5'%3e%3cpath d='M8 1v14M1 8h14'/%3e%3c/svg%3e");
+    --minus-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2323d7bc' stroke-width='1.5'%3e%3cpath d='M1 8h14'/%3e%3c/svg%3e");
+    --bs-accordion-btn-color: var(--qc-color-dark-blue);
+    --bs-accordion-active-color: var(--qc-color-dark-blue);
+    --bs-accordion-btn-icon: var(--plus-icon);
+    --bs-accordion-btn-active-icon: var(--minus-icon);
+    --bs-accordion-btn-icon-width: 1rem;
+    --bs-accordion-btn-icon-transform: none;
+    border-radius: var(--bs-accordion-border-radius);
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+      --bs-accordion-btn-icon: var(--plus-icon-hover);
+      box-shadow: var(--qc-box-shadow);
+    }
+  }
+}

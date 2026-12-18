@@ -118,7 +118,7 @@ const AllAccessProgramPage: FC<PageProps<'/online-event-courses/all-access-progr
           <p className="mt-3 text-center text-black text-uppercase small fw-bold" style={{ letterSpacing: '1px' }}>10 Professional Certifications • Graduate in Under a Year • Enjoy Lifetime Access</p>
         </div>
       </section>
-      <TestimonialWallSection testimonialIds={testimonialIds} className="bg-light" />
+      <TestimonialWallSection text="More than 30,000 students and graduates have trained with QC Event School. Find out what they have to say about their courses and starting their careers." testimonialIds={testimonialIds} className="bg-light" />
       <section id="included">
         <div className="container">
           <div className="row justify-content-center mb-5">

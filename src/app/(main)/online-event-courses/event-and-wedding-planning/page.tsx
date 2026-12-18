@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { FC } from 'react';
-import { BiAward, BiBookContent, BiCheckSquare, BiHeadphone, BiHourglass } from 'react-icons/bi';
+import { BiAward, BiBookContent, BiCheckShield, BiCheckSquare, BiFoodMenu, BiHeadphone, BiHourglass, BiLockOpenAlt, BiUserCheck } from 'react-icons/bi';
 
-import { CareerPathsSection } from './_components/careerPathsSection';
-import { CostFAQ } from './_components/costFAQ';
-import { CourseFitSection } from './_components/courseFitSection';
-import { TuitionIncludesSection } from './_components/tuitionIncludesSection';
 import CertificationBackgroundImage from './cert-bg.jpg';
 import HeroImage from './hero.jpg';
 import { OutlineSection } from './outline-section';
@@ -15,7 +12,16 @@ import WhyQCImage from './why-qc.jpg';
 import { AccordionFAQ } from '@/components/accordionFAQ';
 import { AislePlannerSection } from '@/components/aislePlannerSection';
 import { BackgroundImage } from '@/components/backgroundImage';
+import type { CareerPath } from '@/components/careerPathsSection';
+import { CareerPathsSection } from '@/components/careerPathsSection';
+import ICPPImage from '@/components/certifications/icpp.svg';
+import IEDPImage from '@/components/certifications/iedp.svg';
 import IEWPImage from '@/components/certifications/iewp.svg';
+import IWPPImage from '@/components/certifications/iwpp.svg';
+import LWESImage from '@/components/certifications/lwes.svg';
+import { CostFAQ } from '@/components/costFAQ';
+import type { CourseFitAlternative } from '@/components/courseFitSection';
+import { CourseFitSection } from '@/components/courseFitSection';
 import type { CourseGlanceRow } from '@/components/courseGlanceSection';
 import { CourseGlanceSection } from '@/components/courseGlanceSection';
 import { CourseType } from '@/components/courseType';
@@ -28,6 +34,8 @@ import { CourseJsonLd } from '@/components/jsonLd/course';
 import { PaymentPlanSection } from '@/components/paymentPlanSection';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
+import type { TuitionInclusion } from '@/components/tuitionIncludesSection';
+import { TuitionIncludesSection } from '@/components/tuitionIncludesSection';
 import { AlyssaPerna } from '@/components/tutorImages/alyssaPerna';
 import { AynsleyNeufeld } from '@/components/tutorImages/aynsleyNeufeld';
 import { VirtualCommunitySection } from '@/components/virtualCommunitySection';
@@ -76,7 +84,11 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
         </div>
       </section>
       <CourseGlanceSection className="bg-light" image={WhyQCImage} rows={glanceRows} schemaCourseId="#course" />
-      <CareerPathsSection />
+      <CareerPathsSection
+        heading={<>Where the Event &amp; Wedding Planning Course <span className="d-xl-block">Can Take You</span></>}
+        text="QC's Event & Wedding Planning online certification course covers the full event planning process, from client consultations and budgets to wedding-day coordination, risk management, and starting an event business."
+        careerPaths={careerPaths}
+      />
       <TestimonialWallSection text="More than 30,000 students and graduates have trained with QC Event School. Find out what graduates of the Event & Wedding Planning course say about starting their careers." courseCodes={courseCodes} testimonialIds={testimonialIds} className="bg-light" schemaCourseId="#course" />
       <section className="text-white">
         <BackgroundImage src={CertificationBackgroundImage} />
@@ -92,7 +104,7 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
         </div>
       </section>
       <OutlineSection countryCode={countryCode} />
-      <CourseFitSection />
+      <CourseFitSection goodFits={goodFits} alternatives={alternatives} />
       <section id="instructors" className="bg-light">
         <div className="container">
           <div className="row g-s">
@@ -125,7 +137,7 @@ const EventAndWeddingPlanningPage: FC<PageProps<'/online-event-courses/event-and
       </section>
       <VirtualCommunitySection />
       <PaymentPlanSection courseCodes={courseCodes} hideBenefits />
-      <TuitionIncludesSection />
+      <TuitionIncludesSection inclusions={inclusions} />
       <AislePlannerSection />
       <GoogleReviewSection courseCode={courseCode} schemaCourseId="#course" />
       <section className="bg-light">
@@ -193,4 +205,91 @@ const glanceRows: CourseGlanceRow[] = [
   },
 ];
 
+const careerPaths: CareerPath[] = [
+  {
+    title: 'Plan weddings and social events',
+    text: 'Manage budgets, develop event concepts, select vendors, assess risks and coordinate event-day details for all event types.',
+  },
+  {
+    title: 'Launch your own planning business',
+    text: 'Write a business plan, set your rates, market your services and prepare for clients with 15 practical templates, including contracts and invoices.',
+  },
+  {
+    title: 'Qualify for event industry jobs',
+    text: 'Wedding and event planning skills and certification make you a versatile hire for planning companies, venues, and hotels.',
+  },
+  {
+    title: 'Graduate fully prepared to book paying clients',
+    text: 'Complete realistic client assignments and receive seven rounds of personalized feedback from a working event planner.',
+  },
+  {
+    title: 'Become a planner that clients return to',
+    text: 'Build lasting client relationships when you can plan every event from the engagement party to anniversaries and family milestones.',
+  },
+];
+
 export default EventAndWeddingPlanningPage;
+
+const goodFits = [
+  'Want to plan both weddings and social events for your own clients',
+  'Are new to event planning, or already plan events and want to formalize your skills and gain a recognized credential',
+  'Are changing careers and want a structured path into events',
+  'Plan to start your own planning business',
+  'Need to study from home, around a job or family, at your own pace',
+];
+
+const alternatives: CourseFitAlternative[] = [
+  {
+    certification: IWPPImage,
+    question: 'Want to plan weddings only?',
+    suggestion: <>Try the <Link href="/online-event-courses/wedding-planning">Wedding Planning Course</Link></>,
+  },
+  {
+    certification: ICPPImage,
+    question: 'Want to plan conferences, launches, and business events?',
+    suggestion: <>Try <Link href="/online-event-courses/corporate-event-planning">Corporate Event Planning</Link></>,
+  },
+  {
+    certification: IEDPImage,
+    question: 'Want to focus on design rather than planning?',
+    suggestion: <>Try <Link href="/online-event-courses/event-decor">Event Decor</Link> or <Link href="/online-event-courses/floral-design">Floral Design</Link></>,
+  },
+  {
+    certification: LWESImage,
+    question: 'Already have foundation training and want to specialize?',
+    suggestion: <>Try <Link href="/online-event-courses/luxury-wedding-and-event-planning">Luxury Wedding &amp; Event Planning</Link> or <Link href="/online-event-courses/destination-wedding-planning">Destination Wedding Planning</Link></>,
+  },
+];
+
+const inclusions: TuitionInclusion[] = [
+  {
+    icon: BiAward,
+    title: 'ILEA-Approved Certification',
+    text: 'Earn the IEWP™ designation upon graduation from QC Event School\'s Event & Wedding Planning course. Use your credential on your website, LinkedIn profile, and client proposals. This credential is yours for life, with no renewal fees.',
+  },
+  {
+    icon: BiCheckShield,
+    title: '14-Day Money-Back Guarantee',
+    text: 'Try the course with confidence. If you decide within 14 days of enrolling that the program isn\'t right for you, you can receive a full refund.',
+  },
+  {
+    icon: BiLockOpenAlt,
+    title: 'Lifetime Course Access',
+    text: 'Keep lifetime access to your course materials after graduation. Revisit lessons, refresh your knowledge, and review key event planning techniques whenever you need them.',
+  },
+  {
+    icon: BiUserCheck,
+    title: 'One-on-One Tutor Feedback',
+    text: 'Receive seven personalized audio feedback sessions from an experienced event planner and business owner. Get professional guidance on your assignments and practical advice to help prepare for your event planning career.',
+  },
+  {
+    icon: BiHeadphone,
+    title: 'Personalized Student Support',
+    text: 'Get help with your studies through QC Event School\'s student support team. Reach out by phone, email, or live chat whenever you need guidance or assistance.',
+  },
+  {
+    icon: BiFoodMenu,
+    title: 'Business Training and Templates',
+    text: 'Learn to manage projects, work with clients and vendors, and run your business professionally. Access practical resources, including client contracts, invoice templates, budget planners, email templates, and onboarding guides.',
+  },
+];
