@@ -24,7 +24,7 @@ const InnerBanner: FC<Props> = ({ date }) => {
   if (december23.contains(date)) {
     return (
       <PromoBanner date={date} period={december23.toDTO()}>
-        Start the Year Strong With 2 FREE Courses
+        Start the Year Strong with 2 FREE Courses
       </PromoBanner>
     );
   }
