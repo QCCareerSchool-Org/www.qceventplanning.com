@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { PromoBanner } from './promoBanner';
 import { MainNav } from '../../app/(main)/mainNav';
 import { Banner } from '../countDownTimer/banner';
-import { november04, november16 } from '@/periods';
+import { december23 } from '@/periods';
 
 interface Props {
   countryCode: string;
@@ -21,17 +21,10 @@ export const Header: FC<Props> = props => {
 };
 
 const InnerBanner: FC<Props> = ({ date }) => {
-  if (november04.contains(date)) {
+  if (december23.contains(date)) {
     return (
-      <PromoBanner date={date} period={november04.toDTO()}>
-        <span className="d-none d-lg-inline">Black Friday Offer: </span>Get Two Specialty Courses FREE
-      </PromoBanner>
-    );
-  }
-  if (november16.contains(date)) {
-    return (
-      <PromoBanner date={date} period={november16.toDTO()}>
-        <span className="d-none d-lg-inline">Black Friday Offer: </span>Get Two Specialty Courses FREE
+      <PromoBanner date={date} period={december23.toDTO()}>
+        Start the Year Strong With 2 FREE Courses
       </PromoBanner>
     );
   }
